@@ -1,4 +1,4 @@
-"Core DAA algorithms used by the Mini-Courier Planner."""
+"""Core DAA algorithms used by the Mini-Courier Planner."""
 from __future__ import annotations
 from collections import defaultdict
 from heapq import heappop, heappush
