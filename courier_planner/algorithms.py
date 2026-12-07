@@ -1,4 +1,4 @@
-"""Core DAA algorithms used by the Mini-Courier Planner."""
+"Core DAA algorithms used by the Mini-Courier Planner."""
 from __future__ import annotations
 from collections import defaultdict
 from heapq import heappop, heappush
@@ -32,6 +32,9 @@ def select_parcels_knapsack(parcels: List[Parcel], capacity: int):
     """
     if capacity < 0:
         raise ValueError("Capacity cannot be negative.")
+    for parcel in parcels:
+        if parcel.weight < 0:
+            raise ValueError(f"Parcel {parcel.parcel_id} has a negative weight.")
     n = len(parcels)
     dp = [[0] * (capacity + 1) for _ in range(n + 1)]
     for i, parcel in enumerate(parcels, start=1):
