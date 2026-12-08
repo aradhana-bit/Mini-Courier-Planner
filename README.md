@@ -1,27 +1,14 @@
+<div align="center">
+
 # Mini-Courier Planner
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-3.9%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/DAA-Capstone-orange?style=for-the-badge" alt="DAA Capstone">
-  <img src="https://img.shields.io/badge/Algorithms-4-blueviolet?style=for-the-badge" alt="Algorithms">
-  <img src="https://img.shields.io/badge/Dependencies-None-success?style=for-the-badge" alt="Dependencies">
-</p>
+**An algorithm-driven courier planning system combining sorting, dynamic programming, graph algorithms, and route heuristics.**
 
-<p align="center">
-  <strong>An Algorithm-Driven Courier Delivery Planning and Optimization System</strong>
-  <br>
-  Integrating Sorting, Dynamic Programming, Graph Algorithms and Approximation Techniques.
-</p>
+<img src="https://img.shields.io/badge/ARADHANA%20%7C%20PROJECT-98334A?style=for-the-badge" alt="Aradhana project" />
 
-<p align="center">
-  <a href="#overview">Overview</a> •
-  <a href="#features">Features</a> •
-  <a href="#algorithms">Algorithms</a> •
-  <a href="#installation">Installation</a> •
-  <a href="#execution">Execution</a> •
-  <a href="#testing">Testing</a> •
-  <a href="#documentation">Documentation</a>
-</p>
+[Repository](https://github.com/aradhana-bit/Mini-Courier-Planner) · [GitHub Profile](https://github.com/aradhana-bit)
+
+</div>
 
 ---
 
