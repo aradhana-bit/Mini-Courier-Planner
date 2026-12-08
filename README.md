@@ -4,7 +4,7 @@
 
 **An algorithm-driven courier planning system combining sorting, dynamic programming, graph algorithms, and route heuristics.**
 
-<img src="https://img.shields.io/badge/ARADHANA%20%7C%20PROJECT-98334A?style=for-the-badge" alt="Aradhana project" />
+<img src="https://img.shields.io/badge/COURIER%20PLANNER-D97706?style=for-the-badge" alt="Mini-Courier-Planner theme" />
 
 [Repository](https://github.com/aradhana-bit/Mini-Courier-Planner) · [GitHub Profile](https://github.com/aradhana-bit)
 
