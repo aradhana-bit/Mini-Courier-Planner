@@ -1,5 +1,11 @@
 <div align="center">
 
+<img src="README-BANNER.svg" alt="Mini-Courier-Planner — Building ideas into reality" width="100%" />
+
+</div>
+
+<div align="center">
+
 # Mini-Courier Planner
 
 **An algorithm-driven courier planning system combining sorting, dynamic programming, graph algorithms, and route heuristics.**
