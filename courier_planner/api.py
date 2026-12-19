@@ -33,7 +33,7 @@ class PlanInput(BaseModel):
     depot: str = "DEPOT"
 
 def serialize(p):
-    return {"id": p.parcel_id, "destination": p.destination, "weight": p.weight, "value": p.value, "deadline": p.deadline, "priority": p.priority, "status": statuses.get(p.parcel_id, "Ready")}
+    return {"id": p.parcel_id, "destination": p.destination, "weight": p.weight, "value": p.value, "deadline": p.deadline, "priority": "High" if p.priority >= 4 else "Medium" if p.priority == 3 else "Low", "status": statuses.get(p.parcel_id, "Ready")}
 
 @app.get("/")
 def dashboard():
