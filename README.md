@@ -78,7 +78,7 @@ The benchmark module measures execution times for sorting, knapsack dynamic prog
 
 | Technology | Purpose |
 |---|---|
-| Python 3.9+ | Core application development |
+| Python 3.9+ | Core application development |\n| FastAPI + Uvicorn | Browser dashboard API and application server |
 | `heapq` | Priority queue implementation |
 | `csv` | Dataset processing |
 | `dataclasses` | Structured parcel representation |
@@ -86,7 +86,7 @@ The benchmark module measures execution times for sorting, knapsack dynamic prog
 | `pathlib` | File and directory handling |
 | `unittest` | Automated testing |
 
-**External Dependencies:** None. The application uses Python's standard library.
+**External Dependencies:** The command-line DAA planner uses Python's standard library. The Courierly browser dashboard uses FastAPI and Uvicorn, installed from `requirements.txt`.
 
 ## Project Architecture
 
@@ -122,6 +122,35 @@ Mini-Courier-Planner/
 ```
 
 *Note: The files inside `outputs/` are generated when the application runs.*
+
+## Courierly Web Dashboard
+
+The repository now includes a responsive browser dashboard in `web/`, served by a FastAPI application that calls the original DAA algorithms.
+
+### Run the web application locally
+
+```bash
+python -m pip install -r requirements.txt
+uvicorn courier_planner.api:app --reload
+```
+
+Open `http://127.0.0.1:8000`.
+
+### API endpoints
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/api/health` | API health check |
+| GET | `/api/parcels` | Retrieve prioritized parcels |
+| POST | `/api/parcels` | Add a parcel |
+| PATCH | `/api/parcels/{parcel_id}/status` | Update parcel status |
+| POST | `/api/plan` | Run 0/1 Knapsack, Dijkstra and nearest-neighbour route planning |
+
+New parcels and status updates currently live in application memory and reset when the server restarts. The road network accepts destinations already present in `data/roads.csv`. The route preview is illustrative and is not a live geographic map.
+
+### Deploy on Render
+
+A `render.yaml` Blueprint is included. Connect the GitHub repository to Render and create a new Blueprint using that file. Render will install the dependencies and start the FastAPI web service.
 
 ## Installation
 
