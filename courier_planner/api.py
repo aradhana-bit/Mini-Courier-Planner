@@ -98,4 +98,4 @@ def optimize_plan(payload: PlanInput):
         "algorithm": {"selection": "0/1 Knapsack Dynamic Programming", "shortest_path": "Dijkstra", "tour": "Nearest-Neighbor TSP heuristic"}
     }
 
-app.mount("/assets", StaticFiles(directory=ROOT / "web"), name="assets")
+app.mount("/", StaticFiles(directory=ROOT / "web", html=True), name="web")
