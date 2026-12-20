@@ -6,13 +6,13 @@
 
 <div align="center">
 
-# Mini-Courier Planner
+# Courierly
 
 **An algorithm-driven courier planning system combining sorting, dynamic programming, graph algorithms, and route heuristics.**
 
 <img src="https://img.shields.io/badge/COURIER%20PLANNER-D97706?style=for-the-badge" alt="Mini-Courier-Planner theme" />
 
-[Repository](https://github.com/aradhana-bit/Mini-Courier-Planner) · [GitHub Profile](https://github.com/aradhana-bit)
+[Live Demo](https://courierly-dashboard.onrender.com) · [API Docs](https://courierly-dashboard.onrender.com/docs) · [GitHub Repository](https://github.com/aradhana-bit/Mini-Courier-Planner) · [GitHub Profile](https://github.com/aradhana-bit)
 
 </div>
 
@@ -20,7 +20,7 @@
 
 ## Overview
 
-**Mini-Courier Planner** is a Python-based application developed to demonstrate the practical application of Design and Analysis of Algorithms (DAA) through a simplified courier delivery optimization problem.
+**Courierly** is a Python-based application developed to demonstrate the practical application of Design and Analysis of Algorithms (DAA) through a simplified courier delivery optimization problem.
 
 The system processes parcel information, vehicle weight capacity and a weighted road network to generate a delivery plan. It combines multiple algorithmic approaches to prioritize parcels, select a valuable combination of packages, calculate shortest paths and construct an approximate delivery tour.
 
@@ -125,7 +125,7 @@ Mini-Courier-Planner/
 
 ## Courierly Web Dashboard
 
-The repository now includes a responsive browser dashboard in `web/`, served by a FastAPI application that calls the original DAA algorithms.
+The repository includes a responsive browser dashboard in `web/`, served by a FastAPI application that calls the original DAA algorithms. The live application is available at [courierly-dashboard.onrender.com](https://courierly-dashboard.onrender.com), with interactive API documentation at [/docs](https://courierly-dashboard.onrender.com/docs).
 
 ### Run the web application locally
 
@@ -146,7 +146,7 @@ Open `http://127.0.0.1:8000`.
 | PATCH | `/api/parcels/{parcel_id}/status` | Update parcel status |
 | POST | `/api/plan` | Run 0/1 Knapsack, Dijkstra and nearest-neighbour route planning |
 
-New parcels and status updates currently live in application memory and reset when the server restarts. The road network accepts destinations already present in `data/roads.csv`. The route preview is illustrative and is not a live geographic map.
+Parcel records are stored in PostgreSQL; configure the `DATABASE_URL` environment variable before running the API. The road network accepts destinations already present in `data/roads.csv`. Map locations are illustrative and are not live GPS tracking.
 
 ### Deploy on Render
 
@@ -178,7 +178,7 @@ cd Mini-Courier-Planner
 python --version
 ```
 
-No additional package installation is necessary.
+Install the application dependencies with `python -m pip install -r requirements.txt`.
 
 ## Execution
 
@@ -299,22 +299,23 @@ The benchmarking module evaluates algorithm execution time across increasing par
 
 Benchmark measurements depend on the computer, operating system and Python environment. Use the generated CSV file for performance charts and academic analysis.
 
+## Additional Dashboard Experiences
+
+- **3D Globe:** Animated globe with illustrative depot and delivery nodes; it does not show live GPS positions.
+- **Digital Twin Simulator:** Compares estimated delivery scenarios using configurable traffic, vehicle capacity and stop duration. Estimates are simplified and do not use live traffic feeds.
+- **AI Command Centre:** Answers supported operational questions about parcel statuses, urgent deliveries, pending parcel value and suggested next steps using local rule-based logic. It is not connected to a generative AI model.
+
 ## Limitations
 
-- Road distances are illustrative sample values, not live GPS or map data.
+- Road distances and globe locations are illustrative sample data, not live GPS or map tracking.
 - The application plans deliveries for a single vehicle.
-- Traffic conditions and delivery time windows are not considered.
-- Knapsack optimization uses integer weight capacity.
+- The Digital Twin uses simplified estimates rather than real-time traffic or physics simulation.
+- The AI Command Centre uses rule-based responses, not a connected language model.
 - The Nearest-Neighbor heuristic does not guarantee an optimal TSP route.
 
-## Future Scope
+## Deployment
 
-- Integration with real-world mapping and navigation APIs.
-- Live traffic and distance estimation.
-- Multiple vehicle and route optimization.
-- Delivery time-window constraints.
-- Comparison of route heuristics such as 2-opt.
-- Graphical user interface and interactive route visualization.
+The application is deployed on Render: [Open Courierly](https://courierly-dashboard.onrender.com). API documentation: [Swagger UI](https://courierly-dashboard.onrender.com/docs). The `render.yaml` Blueprint defines the web service; configure `DATABASE_URL` in the service environment to connect PostgreSQL.
 
 ## Documentation
 
